@@ -213,6 +213,7 @@
 
 /* --- Slot-machine digit animation --- */
 .cc-digit {
+  white-space: pre;
   display: inline-block;
   transition: transform 300ms ease-out, opacity 300ms ease-out;
 }
