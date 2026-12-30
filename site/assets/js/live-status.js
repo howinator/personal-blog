@@ -3,6 +3,7 @@ import { createConnectTransport } from "@connectrpc/connect-web";
 import { SessionService } from "./gen/sessions/v1/sessions_pb";
 
 export function formatTokens(n) {
+  if (n >= 1000000000) return (n / 1000000000).toFixed(2) + ' B';
   if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
   if (n >= 1000) return (n / 1000).toFixed(1) + 'k';
   return String(n);
@@ -16,6 +17,10 @@ export function formatTime(sec) {
     return secs ? minutes + 'm ' + secs + 's' : minutes + 'm';
   }
   var hours = Math.floor(minutes / 60);
+  if (hours >= 24) {
+    var remainingHours = hours % 24;
+    return Math.floor(hours / 24) + 'D' + (remainingHours ? ' ' + remainingHours + 'h' : '');
+  }
   var mins = minutes % 60;
   var parts = [hours + 'h'];
   if (mins) parts.push(mins + 'm');
@@ -125,7 +130,7 @@ function init() {
 
     var frag = document.createDocumentFragment();
     var enterSpans = [];
-    for (var i = 0; i < maxLen; i++) {
+    for (var i = maxLen - newText.length; i < maxLen; i++) {
       var span = document.createElement('span');
       span.className = 'cc-digit';
       span.textContent = newChars[i];
@@ -173,7 +178,7 @@ function init() {
     updateStatDisplay(statEls['sessions'], String(baseTotals['sessions'] + deltaCount));
     updateStatDisplay(statEls['tokens'], formatTokens(baseTotals['tokens'] + deltaTokens));
     updateStatDisplay(statEls['active-time'], formatTime(baseTotals['active-time'] + deltaTime));
-    updateStatDisplay(statEls['tool-calls'], String(baseTotals['tool-calls'] + deltaTools));
+    updateStatDisplay(statEls['tool-calls'], formatTokens(baseTotals['tool-calls'] + deltaTools));
 
     // Recalc top tools tooltip
     if (statEls['tools-tip']) {

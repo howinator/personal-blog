@@ -30,6 +30,11 @@ describe('formatTokens', () => {
     expect(formatTokens(45200)).toBe('45.2k');
   });
 
+  it('formats dashboard counts', () => {
+    expect(formatTokens(10516)).toBe('10.5k');
+    expect(formatTokens(2887400000)).toBe('2.89 B');
+  });
+
   it('formats millions with M suffix', () => {
     expect(formatTokens(1000000)).toBe('1.0M');
     expect(formatTokens(1500000)).toBe('1.5M');
@@ -46,6 +51,12 @@ describe('formatTime', () => {
     expect(formatTime(60)).toBe('1m');
     expect(formatTime(120)).toBe('2m');
     expect(formatTime(125)).toBe('2m 5s');
+  });
+
+  it('shows days and remaining whole hours after 24 hours', () => {
+    expect(formatTime(86399)).toBe('23h 59m');
+    expect(formatTime(86400)).toBe('1D');
+    expect(formatTime(154 * 3600 + 14 * 60)).toBe('6D 10h');
   });
 
   it('formats hours', () => {
